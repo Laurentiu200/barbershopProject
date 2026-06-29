@@ -1,0 +1,322 @@
+﻿<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Padre's Barber Shop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="toast-container"></div>
+
+<section id="Acasă">
+    <!-- Desktop top bar -->
+<!--    <div class="header">-->
+<!--        <div class="marginsus">-->
+<!--            Luni-Vin:-->
+<!--            <a class="ahead" href="#Orar" style="color:#cb9e48;">09:00 - 19:00</a>-->
+<!--            <div class="sambata">-->
+<!--                Sâmbătă:-->
+<!--                <a class="ahead1" href="#Orar" style="color:#cb9e48;">11:00 - 19:00</a>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        <div class="marginsus2">-->
+<!--            Locație:-->
+<!--            <a class="ahead2" href="https://maps.app.goo.gl/Ui2X6zmBZQmbLfA1A" target="_blank" style="color:#cb9e48;">Bld. Transilvaniei Nr. 9, Alba Iulia</a>-->
+<!--        </div>-->
+<!--        <div class="marginsus1">-->
+<!--            Programări:-->
+<!--            <a class="tel" href="#Contact">0769976598</a>-->
+<!--        </div>-->
+<!--        <div class="marginsus-auth" id="header-auth">-->
+<!--            &lt;!&ndash; populated by JS &ndash;&gt;-->
+<!--        </div>-->
+<!--    </div>-->
+
+    <!-- Mobile top bar -->
+    <div class="header2">
+        <div class="logoh2">
+            <a href="/"><img src="images/logo.png" alt="logo" width="90"></a>
+        </div>
+        <div>
+            <button id="deschideMeniu" class="backbut"><img src="images/hamburger.png" alt="menu" width="30"></button>
+        </div>
+    </div>
+
+    <!-- Mobile menu -->
+
+    <div id="meniu" class="meniu">
+        <div class="menutext">
+            <div class="buttonmenu">
+                <button id="inchideMeniu" class="colse"><img src="images/close.png" alt="close" width="30"></button>
+            </div>
+            <div>
+                <a class="logomenu" href="/"><img src="images/logo.png" alt="logo" width="120"></a>
+            </div>
+            <ul id="menuinfo1" class="menuinfo">
+                <li><a href="#servformenu">Serviciile Noastre</a></li>
+                <li><a href="#Galerie">Galerie Foto</a></li>
+                <li><a href="#Contact">Programare</a></li>
+                <li id="menu-auth-item"><!-- populated by JS --></li>
+            </ul>
+            <ul class="media1">
+                <li><a href="#Facebook"><img src="images/fb.png" alt="fb" width="41"></a></li>
+                <li><a href="#Instagram"><img src="images/insta.png" alt="ig" width="38"></a></li>
+                <li><a href="#WhatsApp"><img src="images/whatsapp.png" alt="wa" width="39"></a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Desktop nav -->
+    <div id="homebar" class="nav-bar">
+        <div>
+            <a href="/"><img class="lala" src="images/logo.png" alt="logo" width="140"></a>
+        </div>
+        <div class="logotext">
+            <ul class="menuh">
+                <li><a href="#Acasă">Acasă</a></li>
+                <li><a class="Contacth" href="#Servicii">Servicii</a></li>
+                <li><a href="#Galerie">Galerie</a></li>
+                <li><a class="Contacth" href="#Contact">Programare</a></li>
+            </ul>
+            <div class="nav-auth" id="nav-auth">
+                <!-- populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <div class="space">
+        <div class="htext">
+            <img class="line" alt="line" src="images/1.png">
+            <p class="c1">Your Hair, Your Style!</p>
+        </div>
+        <div class="asd">
+            <p class="padres">Bine ai venit la <br> Padre's</p>
+        </div>
+        <div class="primbuton">
+            <button id="buton" onclick="scrollToSection('servformenu')" class="buton">Află mai multe!</button>
+        </div>
+    </div>
+
+    <!-- Services -->
+    <div class="backgroundservicii">
+        <div id="servformenu" class="serv">
+            <img class="line2" alt="line" src="images/1.png">
+            <p class="servicii">Servicii</p>
+            <img class="line2" alt="line" src="images/1.png">
+        </div>
+        <div class="grupservicii">
+            <div class="Iimg">
+                <img src="images/I.png" alt="foarfeca" width="51">
+                <h3 class="imgp">TUNS FAIN ȘI ARANJAT</h3>
+                <p class="serviciip">BASIC HAIRCUT: <br> tunsoare simplă din foarfecă/mașină + styling</p>
+                <p class="serviciip">CUTCLASSIC EXPERIENCE: <br> orice tip de tunsoare + spălat + masaj capilar <br> + loțiune tonică + styling</p>
+                <p class="serviciip">MODERN TWIST: <br> tunsoare personalizată + spălat + masaj capilar <br> + styling, tuns barbă, brici și prosop cald + aranjat</p>
+                <p class="spatiujospret"><span class="pret1">de la </span><span class="pret">50 lei</span></p>
+            </div>
+            <div class="Iimg">
+                <img src="images/II.png" alt="brici" width="58">
+                <h3 class="imgp">ÎNGRIJIRE BARBĂ ȘI ARANJAT</h3>
+                <p class="serviciip">BEARD: <br> tuns barbă + aplicare produse de hidratare <br> și iritare + aranjat</p>
+                <p class="serviciip">BEARD FULL SHAPING: <br> tuns barbă + contur barbă cu briciul <br> + aplicare prosop cald + aranjat</p>
+                <p class="spatiujospret"><span class="pret1">de la </span><span class="pret">25 lei</span></p>
+            </div>
+            <div class="Iimg">
+                <img src="images/III.png" alt="produse" width="53">
+                <h3 class="imgp">ÎNGRIJIRE ȘI ÎNTREȚINERE</h3>
+                <p class="serviciip">Avem propriile noastre produse de întreținere, <br> atât pentru păr, cât și pentru barbă, <br> prevenirea iritațiilor, perfecte pentru hidratare și aranjare.</p>
+                <p class="spatiujospret"><span class="pret1">de la </span><span class="pret">30 lei</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery -->
+<!--    <div id="Galerie" class="Galerief">-->
+
+<!--        <img class="line2" alt="line" src="images/1.png">-->
+<!--        <p class="Galerie">Galerie Foto</p>-->
+<!--        <img class="line2" alt="line" src="images/1.png">-->
+<!--    </div>-->
+<!--    <div id="Interior" class="images3">-->
+<!--        <img class="gradient-image-container" src="images/galerie1.png" alt="">-->
+<!--        <img src="https://padres.ro/wp-content/uploads/2021/07/padres-interior-17.jpg" alt="">-->
+<!--        <img src="https://padres.ro/wp-content/uploads/2021/07/padres-interior-4.jpg" alt="">-->
+<!--        <img src="https://padres.ro/wp-content/uploads/2021/07/padres-interior-1.jpg" alt="">-->
+<!--        <img src="https://padres.ro/wp-content/uploads/2021/07/padres-interior-12.jpg" alt="">-->
+<!--        <img src="https://padres.ro/wp-content/uploads/2021/07/padres-interior-6.jpg" alt="">-->
+<!--        <img src="https://padres.ro/wp-content/uploads/2021/07/padres-interior-8.jpg" alt="">-->
+<!--    </div>-->
+<!--    <div id="momentefaine">-->
+<!--        <img src="https://padres.ro/wp-content/uploads/2021/07/padres-interior-12.jpg" alt="">-->
+<!--        <img src="https://padres.ro/wp-content/uploads/2021/07/padres-interior-14.jpg" alt="">-->
+<!--        <img src="https://padres.ro/wp-content/uploads/2021/07/padres-interior-6.jpg" alt="">-->
+<!--        <img src="https://padres.ro/wp-content/uploads/2021/07/padres-interior-17.jpg" alt="">-->
+<!--        <img src="https://padres.ro/wp-content/uploads/2021/07/padres-interior-1.jpg" alt="">-->
+<!--        <img src="https://padres.ro/wp-content/uploads/2021/07/padres-interior-8.jpg" alt="">-->
+<!--        <img src="https://padres.ro/wp-content/uploads/2021/07/padres-interior-4.jpg" alt="">-->
+<!--    </div>-->
+
+    <!-- Contact / Booking -->
+    <div id="Contact" class="Galerief" >
+        <img class="line2" alt="" src="images/1.png">
+        <p class="Galerie">Programare</p>
+        <img class="line2" alt="" src="images/1.png">
+    </div>
+
+    <div class="ContactUs">
+        <div class="box">
+            <!-- Booking form -->
+            <div class="contact form">
+                <p class="Galerie">Rezervă-ți locul</p>
+
+                <!-- Auth gate (shown when not logged in) -->
+                <div class="auth-gate" id="auth-gate">
+                    <p>Trebuie să fii autentificat pentru a face o programare.</p>
+                    <div class="auth-gate-links">
+                        <a href="/login" class="gate-btn gate-btn-primary">Autentifică-te</a>
+                        <a href="/login?tab=register" class="gate-btn gate-btn-secondary">Înregistrează-te</a>
+                    </div>
+                </div>
+
+                <!-- Result message -->
+                <div class="booking-msg" id="booking-msg"></div>
+
+                <form id="booking-form">
+                    <div class="formBox">
+                        <div class="liste">
+                            <div class="inputBox">
+                                <span>Nume</span>
+                                <input name="name" type="text" placeholder="Ex: Popescu" required>
+                            </div>
+                            <div class="inputBox">
+                                <span>Prenume</span>
+                                <input name="prenume" type="text" placeholder="Ex: Andrei" required>
+                            </div>
+                        </div>
+                        <div class="liste">
+                            <div class="inputBox">
+                                <span>Email</span>
+                                <input name="email" type="email" placeholder="email@exemplu.ro" required>
+                            </div>
+                            <div class="inputBox">
+                                <span>Telefon</span>
+                                <input name="phone" type="tel" maxlength="10" placeholder="07XX XXX XXX" required>
+                            </div>
+                        </div>
+                        <div class="liste">
+                            <div class="inputBox">
+                                <span>Data</span>
+                                <input name="date" type="date" id="datePicker" required>
+                            </div>
+                            <div class="inputBox">
+                                <span>Ora</span>
+                                <select name="time" id="timePicker" required>
+                                    <option value="">Alege întâi data</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row100">
+                            <div class="inputBox" style="width:100%">
+                                <span>Serviciu dorit</span>
+                                <select name="service" required>
+                                    <option value="Tuns fain și aranjat">Tuns fain și aranjat</option>
+                                    <option value="Îngrijire barbă și aranjat">Îngrijire barbă și aranjat</option>
+                                    <option value="Îngrijire și întreținere">Îngrijire și întreținere</option>
+                                </select>
+                            </div>
+                        </div>
+                        <br>
+                        <div class="row100">
+                            <div class="inputBox" style="width:100%">
+                                <input type="submit" id="booking-submit" value="Confirmă Programarea">
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Contact info -->
+            <div id="destinatie" class="contact info">
+                <h3>Contact Info</h3>
+                <div class="infoBox">
+                    <div>
+                        <span><img src="images/location.png" alt="" width="18"></span>
+                        <a href="https://maps.app.goo.gl/Ui2X6zmBZQmbLfA1A" target="_blank">Bld. Transilvaniei Nr. 9, Alba Iulia</a>
+                    </div>
+                    <div class="email">
+                        <span><img src="images/email.png" alt="" width="18"></span>
+                        <a href="mailto:padresbarber@gmail.com">padresbarber@gmail.com</a>
+                    </div>
+                    <div>
+                        <span><img src="images/phone.png" alt="" width="18"></span>
+                        <a href="tel:0725138366">0725138366</a>
+                    </div>
+                    <div>
+                        <span><img src="images/schedule.png" alt="" width="18"></span>
+                        <span style="color:#cb9e48;font-size:14px;">Luni-Vin 09-19 | Sâmbătă 11-19</span>
+                    </div>
+                </div>
+                <ul class="media">
+                    <li><a href="#Facebook"><img src="images/facebook.png" alt="" width="30"></a></li>
+                    <li><a href="#Instagram"><img src="images/instagram.png" alt="" width="30"></a></li>
+                    <li><a href="#WhatsApp"><img src="images/social.png" alt="" width="30"></a></li>
+                </ul>
+            </div>
+
+            <!-- Map -->
+<!--            parola user:
+-->
+<!--            parola admin: padres2024-->
+            <div class="contact map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5536.161402619675!2d23.551726793579096!3d46.069432!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x474ea737baf737eb%3A0xa96382e4ad3b7b2b!2sPadres%20Barber%20Shop!5e0!3m2!1sro!2sro!4v1715182357705!5m2!1sro!2sro"
+                    style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal-overlay" id="profile-modal">
+        <div class="modal">
+            <button class="modal-close" id="profile-modal-close">&times;</button>
+            <h3>Profilul meu</h3>
+            <div class="inputBox">
+                <span>Nume complet</span>
+                <input type="text" id="profile-name" placeholder="Numele tău" autocomplete="name">
+            </div>
+            <div class="inputBox">
+                <span>Telefon</span>
+                <input type="tel" id="profile-phone" placeholder="07XX XXX XXX" maxlength="10">
+            </div>
+            <hr style="border-color:rgba(203,158,72,.2);margin:16px 0;">
+            <p style="color:#888;font-size:13px;margin-bottom:12px;">Schimbă parola (opțional)</p>
+            <div class="inputBox">
+                <span>Parolă actuală</span>
+                <input type="password" id="profile-current-password" placeholder="••••••" autocomplete="current-password">
+            </div>
+            <div class="inputBox">
+                <span>Parolă nouă</span>
+                <input type="password" id="profile-new-password" placeholder="min. 6 caractere" autocomplete="new-password">
+            </div>
+            <div class="modal-error" id="profile-error"></div>
+            <div class="modal-actions">
+                <button class="modal-cancel" id="profile-cancel">Anulează</button>
+                <button class="modal-save" id="profile-save">Salvează</button>
+            </div>
+        </div>
+    </div>
+
+    <button class="Scrollbutton" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <img src="images/arrow.png" alt="scroll up" width="20">
+    </button>
+
+    <div class="bottom">
+        <img src="images/logo2.png" alt="" width="50">
+        <p>© 2024. Design și implementare: <br>Lup Gabriel. Toate drepturile rezervate.</p>
+    </div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>

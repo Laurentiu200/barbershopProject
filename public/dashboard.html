@@ -1,0 +1,395 @@
+﻿<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Padre's</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .act-approve  { background:#1a6e2e; color:#fff; }
+        .act-approve:hover { background:#25913e; }
+        .act-cancel2  { background:#7a1a1a; color:#fff; }
+        .act-cancel2:hover { background:#a02020; }
+        .act-comment  { background:#2a3a5e; color:#fff; font-size:13px; }
+        .act-comment:hover { background:#3a4f7a; }
+    </style>
+</head>
+<body class="dash-body">
+<div id="toast-container"></div>
+
+<!-- Header -->
+<div class="dash-header">
+    <div class="dash-header-left">
+        <img src="images/logo.png" alt="logo" onerror="this.style.display='none'">
+        <span class="dash-title">DASHBOARD</span>
+    </div>
+    <div class="dash-header-right">
+        <span class="dash-user" id="dash-user-name"></span>
+        <a href="/hairstyle" class="dash-home" style="background:#cb9e48;color:#111;border-radius:4px;padding:7px 14px;font-weight:700;">✨ Hairstyle AI</a>
+        <a href="/" class="dash-home">← Site</a>
+        <button class="dash-logout" id="dash-logout">Deconectare</button>
+    </div>
+</div>
+
+<!-- Content -->
+<div class="dash-content">
+    <!-- Stats -->
+    <div class="dash-stats">
+        <div class="stat-card">
+            <div class="stat-num" id="stat-total">—</div>
+            <div class="stat-lbl">Total programări</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num" id="stat-today">—</div>
+            <div class="stat-lbl">Astăzi</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num" id="stat-upcoming">—</div>
+            <div class="stat-lbl">Viitoare</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num" id="stat-cancelled">—</div>
+            <div class="stat-lbl">Anulate</div>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="dash-filters">
+        <label>Dată:
+            <input type="date" id="filter-date">
+        </label>
+        <label>Status:
+            <select id="filter-status">
+                <option value="">Toate</option>
+                <option value="confirmed">Confirmate</option>
+                <option value="pending">În așteptare</option>
+                <option value="cancelled">Anulate</option>
+            </select>
+        </label>
+        <button class="filter-clear" id="filter-clear">Resetează filtrele</button>
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrap">
+        <table id="reservations-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Data</th>
+                    <th>Ora</th>
+                    <th>Nume</th>
+                    <th>Telefon</th>
+                    <th>Email</th>
+                    <th>Serviciu</th>
+                    <th>Status</th>
+                    <th>Acțiuni</th>
+                </tr>
+            </thead>
+            <tbody id="reservations-body">
+                <tr><td colspan="9" class="no-results">Se încarcă...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Comment Modal -->
+<div class="modal-overlay" id="comment-modal">
+    <div class="modal" style="max-width:480px;">
+        <button class="modal-close" id="comment-close">&times;</button>
+        <h3>Comentariu intern</h3>
+        <input type="hidden" id="comment-id">
+        <div class="inputBox">
+            <span>Notițe / Comentariu stylist</span>
+            <textarea id="comment-text" placeholder="Adaugă un comentariu intern..." style="min-height:120px;"></textarea>
+        </div>
+        <div class="modal-error" id="comment-error"></div>
+        <div class="modal-actions">
+            <button class="modal-cancel" id="comment-cancel">Anulează</button>
+            <button class="modal-save" id="comment-save">Salvează</button>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal-overlay" id="edit-modal">
+    <div class="modal">
+        <button class="modal-close" id="modal-close">&times;</button>
+        <h3>Editează Programarea</h3>
+        <input type="hidden" id="edit-id">
+        <div class="modal-row">
+            <div class="inputBox">
+                <span>Nume</span>
+                <input type="text" id="edit-name">
+            </div>
+            <div class="inputBox">
+                <span>Prenume</span>
+                <input type="text" id="edit-prenume">
+            </div>
+        </div>
+        <div class="modal-row">
+            <div class="inputBox">
+                <span>Email</span>
+                <input type="email" id="edit-email">
+            </div>
+            <div class="inputBox">
+                <span>Telefon</span>
+                <input type="tel" id="edit-phone">
+            </div>
+        </div>
+        <div class="modal-row">
+            <div class="inputBox">
+                <span>Data</span>
+                <input type="date" id="edit-date">
+            </div>
+            <div class="inputBox">
+                <span>Ora</span>
+                <input type="time" id="edit-time" step="1800" min="09:00" max="18:30">
+            </div>
+        </div>
+        <div class="inputBox">
+            <span>Serviciu</span>
+            <select id="edit-service">
+                <option value="Tuns fain și aranjat">Tuns fain și aranjat</option>
+                <option value="Îngrijire barbă și aranjat">Îngrijire barbă și aranjat</option>
+                <option value="Îngrijire și întreținere">Îngrijire și întreținere</option>
+            </select>
+        </div>
+        <div class="inputBox">
+            <span>Status</span>
+            <select id="edit-status">
+                <option value="confirmed">Confirmat</option>
+                <option value="pending">În așteptare</option>
+                <option value="cancelled">Anulat</option>
+            </select>
+        </div>
+        <div class="inputBox">
+            <span>Notițe</span>
+            <textarea id="edit-notes" placeholder="Notițe interne..."></textarea>
+        </div>
+        <div class="modal-error" id="modal-error"></div>
+        <div class="modal-actions">
+            <button class="modal-cancel" id="modal-cancel">Anulează</button>
+            <button class="modal-save" id="modal-save">Salvează</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function toast(msg, type = 'info') {
+    const c = document.getElementById('toast-container');
+    const t = document.createElement('div');
+    t.className = `toast ${type}`;
+    t.textContent = msg;
+    t.onclick = () => t.remove();
+    c.appendChild(t);
+    setTimeout(() => t.remove(), 4000);
+}
+
+async function api(method, url, body) {
+    const opts = { method, headers: { 'Content-Type': 'application/json' } };
+    if (body) opts.body = JSON.stringify(body);
+    const res = await fetch(url, opts);
+    return res.json();
+}
+
+// Auth guard
+async function init() {
+    const me = await api('GET', '/api/auth/me');
+    if (!me.user || me.user.role !== 'stylist') {
+        window.location.href = '/login';
+        return;
+    }
+    document.getElementById('dash-user-name').textContent = me.user.name;
+    loadReservations();
+}
+
+// Logout
+document.getElementById('dash-logout').addEventListener('click', async () => {
+    await api('POST', '/api/auth/logout');
+    window.location.href = '/';
+});
+
+// Load reservations
+let allReservations = [];
+
+async function loadReservations() {
+    const date = document.getElementById('filter-date').value;
+    const status = document.getElementById('filter-status').value;
+    const params = new URLSearchParams();
+    if (date) params.set('date', date);
+    if (status) params.set('status', status);
+    const data = await api('GET', `/api/admin/reservations?${params}`);
+    allReservations = data.reservations || [];
+    renderTable(allReservations);
+    updateStats();
+}
+
+function updateStats() {
+    const today = new Date().toISOString().slice(0, 10);
+    const all = allReservations;
+    const totalAll = (async () => {
+        const d = await api('GET', '/api/admin/reservations');
+        const r = d.reservations || [];
+        document.getElementById('stat-total').textContent = r.length;
+        document.getElementById('stat-today').textContent = r.filter(x => x.date === today).length;
+        document.getElementById('stat-upcoming').textContent = r.filter(x => x.date >= today && x.status !== 'cancelled').length;
+        document.getElementById('stat-cancelled').textContent = r.filter(x => x.status === 'cancelled').length;
+    })();
+}
+
+function statusBadge(s) {
+    const map = { confirmed: 'status-confirmed', cancelled: 'status-cancelled', pending: 'status-pending' };
+    const labels = { confirmed: 'Confirmat', cancelled: 'Anulat', pending: 'În așteptare' };
+    return `<span class="status-badge ${map[s] || ''}">${labels[s] || s}</span>`;
+}
+
+function renderTable(rows) {
+    const tbody = document.getElementById('reservations-body');
+    if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="9" class="no-results">Nicio programare găsită.</td></tr>';
+        return;
+    }
+    tbody.innerHTML = rows.map(r => `
+        <tr>
+            <td>${r.id}</td>
+            <td>${r.date}</td>
+            <td>${r.time}</td>
+            <td>${r.name} ${r.prenume}</td>
+            <td>${r.phone}</td>
+            <td>${r.email}</td>
+            <td>${r.service}</td>
+            <td>${statusBadge(r.status)}</td>
+            <td>
+                ${r.status !== 'confirmed' ? `<button class="act-btn act-approve" onclick="quickStatus(${r.id},'confirmed')">Aprobă</button>` : ''}
+                ${r.status !== 'cancelled' ? `<button class="act-btn act-cancel2" onclick="quickStatus(${r.id},'cancelled')">Anulează</button>` : ''}
+                <button class="act-btn act-comment" onclick="openComment(${r.id})">💬${r.notes ? ' ●' : ''}</button>
+                <button class="act-btn act-edit" onclick="openEdit(${r.id})">Editează</button>
+                <button class="act-btn act-delete" onclick="deleteReservation(${r.id})">Șterge</button>
+            </td>
+        </tr>
+    `).join('');
+}
+
+// Filters
+document.getElementById('filter-date').addEventListener('change', loadReservations);
+document.getElementById('filter-status').addEventListener('change', loadReservations);
+document.getElementById('filter-clear').addEventListener('click', () => {
+    document.getElementById('filter-date').value = '';
+    document.getElementById('filter-status').value = '';
+    loadReservations();
+});
+
+// Edit modal
+function openEdit(id) {
+    const r = allReservations.find(x => x.id === id);
+    if (!r) return;
+    document.getElementById('edit-id').value = r.id;
+    document.getElementById('edit-name').value = r.name;
+    document.getElementById('edit-prenume').value = r.prenume;
+    document.getElementById('edit-email').value = r.email;
+    document.getElementById('edit-phone').value = r.phone;
+    document.getElementById('edit-date').value = r.date;
+    document.getElementById('edit-time').value = r.time;
+    document.getElementById('edit-service').value = r.service;
+    document.getElementById('edit-status').value = r.status;
+    document.getElementById('edit-notes').value = r.notes || '';
+    document.getElementById('modal-error').textContent = '';
+    document.getElementById('edit-modal').classList.add('open');
+}
+
+function closeModal() {
+    document.getElementById('edit-modal').classList.remove('open');
+}
+
+document.getElementById('modal-close').addEventListener('click', closeModal);
+document.getElementById('modal-cancel').addEventListener('click', closeModal);
+document.getElementById('edit-modal').addEventListener('click', e => {
+    if (e.target === document.getElementById('edit-modal')) closeModal();
+});
+
+document.getElementById('modal-save').addEventListener('click', async () => {
+    const id = Number(document.getElementById('edit-id').value);
+    const updates = {
+        name:    document.getElementById('edit-name').value.trim(),
+        prenume: document.getElementById('edit-prenume').value.trim(),
+        email:   document.getElementById('edit-email').value.trim(),
+        phone:   document.getElementById('edit-phone').value.trim(),
+        date:    document.getElementById('edit-date').value,
+        time:    document.getElementById('edit-time').value,
+        service: document.getElementById('edit-service').value,
+        status:  document.getElementById('edit-status').value,
+        notes:   document.getElementById('edit-notes').value
+    };
+    const data = await api('PUT', `/api/admin/reservations/${id}`, updates);
+    if (data.error) {
+        document.getElementById('modal-error').textContent = data.error;
+        return;
+    }
+    toast('Programare actualizată!', 'success');
+    closeModal();
+    loadReservations();
+});
+
+// Quick status change (Aprobă / Anulează buttons)
+async function quickStatus(id, status) {
+    const data = await fetch(`/api/admin/reservations/${id}/status`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status })
+    }).then(r => r.json());
+    if (data.error) return toast(data.error, 'error');
+    toast(status === 'confirmed' ? 'Programare aprobată!' : 'Programare anulată.', 'success');
+    loadReservations();
+}
+
+// Comment modal
+function openComment(id) {
+    const r = allReservations.find(x => x.id === id);
+    if (!r) return;
+    document.getElementById('comment-id').value = r.id;
+    document.getElementById('comment-text').value = r.notes || '';
+    document.getElementById('comment-error').textContent = '';
+    document.getElementById('comment-modal').classList.add('open');
+    setTimeout(() => document.getElementById('comment-text').focus(), 50);
+}
+
+function closeComment() {
+    document.getElementById('comment-modal').classList.remove('open');
+}
+
+document.getElementById('comment-close').addEventListener('click', closeComment);
+document.getElementById('comment-cancel').addEventListener('click', closeComment);
+document.getElementById('comment-modal').addEventListener('click', e => {
+    if (e.target === document.getElementById('comment-modal')) closeComment();
+});
+
+document.getElementById('comment-save').addEventListener('click', async () => {
+    const id    = Number(document.getElementById('comment-id').value);
+    const notes = document.getElementById('comment-text').value;
+    const data  = await fetch(`/api/admin/reservations/${id}/notes`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ notes })
+    }).then(r => r.json());
+    if (data.error) {
+        document.getElementById('comment-error').textContent = data.error;
+        return;
+    }
+    toast('Comentariu salvat!', 'success');
+    closeComment();
+    loadReservations();
+});
+
+// Delete
+async function deleteReservation(id) {
+    if (!confirm('Ești sigur că vrei să ștergi această programare?')) return;
+    const data = await api('DELETE', `/api/admin/reservations/${id}`);
+    if (data.error) return toast(data.error, 'error');
+    toast('Programare ștearsă.', 'success');
+    loadReservations();
+}
+
+init();
+</script>
+</body>
+</html>

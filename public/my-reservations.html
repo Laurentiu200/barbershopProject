@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programările mele - Padre's</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .my-res-body { background-image: url(images/background.jpg); background-position: center; background-attachment: fixed; background-size: cover; min-height: 100vh; }
+        .my-res-wrap { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        .my-res-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 36px; flex-wrap: wrap; gap: 12px; }
+        .my-res-header h1 { color: #cb9e48; font-size: 28px; letter-spacing: 2px; text-transform: uppercase; }
+        .my-res-back { color: #cb9e48; text-decoration: none; font-size: 14px; border: 1px solid rgba(203,158,72,.4); padding: 8px 16px; border-radius: 20px; }
+        .my-res-back:hover { background: rgba(203,158,72,.1); }
+        .res-card {
+            background: rgba(0,0,0,.75);
+            border: 1px solid rgba(203,158,72,.2);
+            border-radius: 12px;
+            padding: 22px 24px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .res-card:hover { border-color: rgba(203,158,72,.45); }
+        .res-datetime { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+        .res-date { color: #cb9e48; font-size: 18px; font-weight: bold; }
+        .res-time { color: #fff; font-size: 16px; background: rgba(203,158,72,.15); padding: 2px 10px; border-radius: 20px; }
+        .res-service { color: #ccc; font-size: 14px; margin-bottom: 6px; }
+        .res-meta { color: #666; font-size: 13px; }
+        .res-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+        .no-res { text-align: center; color: #666; padding: 60px 20px; font-size: 16px; }
+        .no-res a { color: #cb9e48; text-decoration: none; }
+        .no-res a:hover { text-decoration: underline; }
+        .loading { text-align: center; color: #888; padding: 60px; }
+    </style>
+</head>
+<body class="my-res-body">
+<div id="toast-container"></div>
+
+<div class="my-res-wrap">
+    <div class="my-res-header">
+        <h1>Programările mele</h1>
+        <a href="/" class="my-res-back">← Înapoi la site</a>
+    </div>
+
+    <div id="res-list"><p class="loading">Se încarcă...</p></div>
+</div>
+
+<script>
+function toast(msg, type = 'info') {
+    const c = document.getElementById('toast-container');
+    const t = document.createElement('div');
+    t.className = `toast ${type}`;
+    t.textContent = msg;
+    t.onclick = () => t.remove();
+    c.appendChild(t);
+    setTimeout(() => t.remove(), 4000);
+}
+
+const statusLabel = { confirmed: 'Confirmat', cancelled: 'Anulat', pending: 'În așteptare' };
+const statusClass = { confirmed: 'status-confirmed', cancelled: 'status-cancelled', pending: 'status-pending' };
+
+function formatDate(d) {
+    const [y, m, day] = d.split('-');
+    const months = ['','Ian','Feb','Mar','Apr','Mai','Iun','Iul','Aug','Sep','Oct','Nov','Dec'];
+    return `${day} ${months[Number(m)]} ${y}`;
+}
+
+async function init() {
+    const me = await fetch('/api/auth/me').then(r => r.json());
+    if (!me.user) { window.location.href = '/login?return=/my-reservations'; return; }
+
+    const data = await fetch('/api/my-reservations').then(r => r.json());
+    const list = document.getElementById('res-list');
+    const reservations = (data.reservations || []).slice().reverse();
+
+    if (!reservations.length) {
+        list.innerHTML = `
+            <div class="no-res">
+                <p style="margin-bottom:16px;">Nu ai nicio programare încă.</p>
+                <a href="/#Contact">Fă o programare acum →</a>
+            </div>`;
+        return;
+    }
+
+    const today = new Date().toISOString().slice(0, 10);
+    list.innerHTML = reservations.map(r => {
+        const isPast = r.date < today;
+        return `
+        <div class="res-card">
+            <div>
+                <div class="res-datetime">
+                    <span class="res-date">${formatDate(r.date)}</span>
+                    <span class="res-time">${r.time}</span>
+                </div>
+                <div class="res-service">${r.service}</div>
+                <div class="res-meta">Rezervat pentru: ${r.name} ${r.prenume} &bull; ${r.phone}</div>
+                ${r.notes ? `<div class="res-meta" style="margin-top:4px;color:#cb9e48;">Notițe: ${r.notes}</div>` : ''}
+            </div>
+            <div class="res-right">
+                <span class="status-badge ${statusClass[r.status] || ''}">${statusLabel[r.status] || r.status}</span>
+                ${isPast ? '<span style="color:#555;font-size:12px;">Trecut</span>' : ''}
+            </div>
+        </div>`;
+    }).join('');
+}
+
+init();
+</script>
+</body>
+</html>

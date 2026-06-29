@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "name": "Padre Admin",
+    "email": "admin@padres.ro",
+    "phone": "0769976598",
+    "password": "$2a$10$NV1bFH9bTwYGOu6PoCd.OOjpoXe14TPuxXNktaUMl8fhvlP0TEd1u",
+    "role": "stylist",
+    "createdAt": "2026-05-17T21:19:09.153Z"
+  },
+  {
+    "id": 2,
+    "name": "Laurentiu Borza2",
+    "email": "test@yahoo.com",
+    "phone": "0724980721",
+    "password": "$2a$10$qvuzYejsINIT5hrdtnwq2eUa169CDPUZwPSjse7m/pq4ny25yHpuu",
+    "role": "user",
+    "createdAt": "2026-05-17T21:20:05.433Z"
+  },
+  {
+    "id": 3,
+    "name": "Laurentiu Borza",
+    "email": "laurentiu.borza@yahoo.com",
+    "phone": "0724980721",
+    "password": "$2a$10$MDAw.HQaBRLBR1VCR8gkne/0SsojcAqaQdiiSbNUrMa.AwgBVIbd.",
+    "role": "user",
+    "createdAt": "2026-06-09T16:49:45.739Z"
+  },
+  {
+    "id": 4,
+    "name": "Laurentiu Borza",
+    "email": "laurentiu.borza2@yahoo.com",
+    "phone": "0724980721",
+    "password": "$2a$10$2gArKpfRSYxv/tIn1jE0HO1U/CdrOM3ZmMQ6QtBcymTjTvU0xYfme",
+    "role": "user",
+    "createdAt": "2026-06-17T18:10:35.773Z"
+  }
+]

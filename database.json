@@ -1,0 +1,68 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Padre",
+      "email": "admin@padres.ro",
+      "phone": "0725138366",
+      "password_hash": "$2a$10$tZ7kkjhFZFSqsaZgWYGdoevNkLVi6Y0KrGki41UA/rZ9.pBO5EdDe",
+      "role": "stylist",
+      "created_at": "2026-05-17T17:22:36.685Z"
+    },
+    {
+      "id": 2,
+      "name": "Andrei Popescu",
+      "email": "user@padres.ro",
+      "phone": "0769976598",
+      "password_hash": "$2a$10$zyJvR7EInSopZOVya2gtsOANw57kZ7O.qcWh2.R2MPK6.Bg7kLMKC",
+      "role": "user",
+      "created_at": "2026-05-17T17:38:20.321Z"
+    }
+  ],
+  "reservations": [
+    {
+      "id": 1,
+      "user_id": 2,
+      "name": "Laurentiu Borza",
+      "prenume": "Popescu",
+      "email": "laurentiu.borza@yahoo.com",
+      "phone": "0724980721",
+      "date": "2026-09-12",
+      "time": "12:00",
+      "service": "Tuns fain și aranjat",
+      "status": "confirmed",
+      "notes": "ce faci?",
+      "created_at": "2026-05-17T17:41:47.421Z"
+    },
+    {
+      "id": 2,
+      "user_id": 2,
+      "name": "Laurentiu Borza",
+      "prenume": "Popescu",
+      "email": "laurentiu.borza@yahoo.com",
+      "phone": "0724980721",
+      "date": "2026-11-11",
+      "time": "09:00",
+      "service": "Tuns fain și aranjat",
+      "status": "pending",
+      "notes": "",
+      "created_at": "2026-05-17T17:42:04.493Z"
+    },
+    {
+      "id": 3,
+      "user_id": 2,
+      "name": "Laurentiu Borza",
+      "prenume": "Popescu",
+      "email": "laurentiu.borza@yahoo.com",
+      "phone": "0724980721",
+      "date": "2026-11-11",
+      "time": "09:30",
+      "service": "Tuns fain și aranjat",
+      "status": "cancelled",
+      "notes": "",
+      "created_at": "2026-05-17T17:42:20.235Z"
+    }
+  ],
+  "_nextUserId": 3,
+  "_nextReservationId": 4
+}
