@@ -275,6 +275,13 @@ document.getElementById('inchideMeniu')?.addEventListener('click', () => {
     if (meniu) meniu.style.display = 'none';
 });
 
+// Close menu when a nav link is clicked so the scroll target is visible
+document.querySelectorAll('#menuinfo1 a').forEach(link => {
+    link.addEventListener('click', () => {
+        if (meniu) meniu.style.display = 'none';
+    });
+});
+
 // ─── Init ─────────────────────────────────────────────────────────────────
 
 checkAuth();

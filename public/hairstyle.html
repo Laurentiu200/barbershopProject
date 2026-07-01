@@ -206,7 +206,7 @@
         <h2>Generează o tunsoare nouă</h2>
         <div class="hs-form-grid">
 
-            <!-- Upload -->
+
             <div>
                 <label style="color:#cb9e48;font-size:11px;text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:10px;">Imaginea clientului</label>
                 <div class="upload-zone" id="upload-zone">
@@ -220,7 +220,7 @@
                 </div>
             </div>
 
-            <!-- Options -->
+
             <div class="hs-options">
                 <div class="hs-option">
                     <label>Gen</label>
@@ -232,26 +232,7 @@
                 </div>
                 <div class="hs-option">
                     <label>Stil tunsoare</label>
-                    <select id="opt-haircut">
-                        <option value="Random">Aleatoriu</option>
-                        <option value="Fade">Fade</option>
-                        <option value="Undercut">Undercut</option>
-                        <option value="Pompadour">Pompadour</option>
-                        <option value="Buzz Cut">Buzz Cut</option>
-                        <option value="Crew Cut">Crew Cut</option>
-                        <option value="Side Part">Side Part</option>
-                        <option value="Slick Back">Slick Back</option>
-                        <option value="Mohawk">Mohawk</option>
-                        <option value="French Crop">French Crop</option>
-                        <option value="Quiff">Quiff</option>
-                        <option value="Man Bun">Man Bun</option>
-                        <option value="Afro">Afro</option>
-                        <option value="Curly">Curly</option>
-                        <option value="Bob">Bob</option>
-                        <option value="Pixie Cut">Pixie Cut</option>
-                        <option value="Long Straight">Long Straight</option>
-                        <option value="Waves">Waves</option>
-                    </select>
+                    <select id="opt-haircut"></select>
                 </div>
                 <div class="hs-option">
                     <label>Culoarea părului</label>
@@ -281,7 +262,7 @@
         <div class="hs-error" id="hs-error"></div>
     </div>
 
-    <!-- Results card -->
+
     <div class="hs-card" id="results-card" style="display:none;">
         <h2>Rezultat</h2>
         <div class="results-grid">
@@ -307,6 +288,87 @@
 </div>
 
 <script>
+
+const HAIRCUTS = [
+    { value: 'No change',          label: 'Fără schimbare',   gender: 'all'    },
+    { value: 'Random',             label: 'Aleatoriu',        gender: 'all'    },
+    { value: 'Straight',           label: 'Straight',         gender: 'all'    },
+    { value: 'Wavy',               label: 'Wavy',             gender: 'all'    },
+    { value: 'Curly',              label: 'Curly',            gender: 'all'    },
+    { value: 'Bob',                label: 'Bob',              gender: 'all'    },
+    { value: 'Layered',            label: 'Layered',          gender: 'all'    },
+    { value: 'Shag',               label: 'Shag',             gender: 'all'    },
+    { value: 'Razor Cut',          label: 'Razor Cut',        gender: 'all'    },
+    { value: 'Perm',               label: 'Perm',             gender: 'all'    },
+    { value: 'Straightened',       label: 'Straightened',     gender: 'all'    },
+    { value: 'Undercut',           label: 'Undercut',         gender: 'all'    },
+    { value: 'Mohawk',             label: 'Mohawk',           gender: 'all'    },
+    { value: 'Side-Parted',        label: 'Side-Parted',      gender: 'all'    },
+    { value: 'Center-Parted',      label: 'Center-Parted',    gender: 'all'    },
+    { value: 'Top Knot',           label: 'Top Knot',         gender: 'all'    },
+    { value: 'Messy Bun',          label: 'Messy Bun',        gender: 'all'    },
+    // Male
+    { value: 'Crew Cut',           label: 'Crew Cut',         gender: 'male'   },
+    { value: 'Faux Hawk',          label: 'Faux Hawk',        gender: 'male'   },
+    { value: 'Slicked Back',       label: 'Slicked Back',     gender: 'male'   },
+    // Female
+    { value: 'Pixie Cut',          label: 'Pixie Cut',        gender: 'female' },
+    { value: 'High Ponytail',      label: 'High Ponytail',    gender: 'female' },
+    { value: 'Low Ponytail',       label: 'Low Ponytail',     gender: 'female' },
+    { value: 'Braided Ponytail',   label: 'Braided Ponytail', gender: 'female' },
+    { value: 'French Braid',       label: 'French Braid',     gender: 'female' },
+    { value: 'Dutch Braid',        label: 'Dutch Braid',      gender: 'female' },
+    { value: 'Fishtail Braid',     label: 'Fishtail Braid',   gender: 'female' },
+    { value: 'Space Buns',         label: 'Space Buns',       gender: 'female' },
+    { value: 'Blunt Bangs',        label: 'Blunt Bangs',      gender: 'female' },
+    { value: 'Side-Swept Bangs',   label: 'Side-Swept Bangs', gender: 'female' },
+    { value: 'Lob',                label: 'Lob',              gender: 'female' },
+    { value: 'Angled Bob',         label: 'Angled Bob',       gender: 'female' },
+    { value: 'A-Line Bob',         label: 'A-Line Bob',       gender: 'female' },
+    { value: 'Asymmetrical Bob',   label: 'Asymmetrical Bob', gender: 'female' },
+    { value: 'Graduated Bob',      label: 'Graduated Bob',    gender: 'female' },
+    { value: 'Inverted Bob',       label: 'Inverted Bob',     gender: 'female' },
+    { value: 'Layered Shag',       label: 'Layered Shag',     gender: 'female' },
+    { value: 'Choppy Layers',      label: 'Choppy Layers',    gender: 'female' },
+    { value: 'Ombré',              label: 'Ombré',            gender: 'female' },
+    { value: 'Rope Braid',         label: 'Rope Braid',       gender: 'female' },
+    { value: 'Heart Braid',        label: 'Heart Braid',      gender: 'female' },
+    { value: 'Halo Braid',         label: 'Halo Braid',       gender: 'female' },
+    { value: 'Crown Braid',        label: 'Crown Braid',      gender: 'female' },
+    { value: 'Braided Crown',      label: 'Braided Crown',    gender: 'female' },
+    { value: 'Bubble Braid',       label: 'Bubble Braid',     gender: 'female' },
+    { value: 'Bubble Ponytail',    label: 'Bubble Ponytail',  gender: 'female' },
+    { value: 'Ballerina Braids',   label: 'Ballerina Braids', gender: 'female' },
+    { value: 'Milkmaid Braids',    label: 'Milkmaid Braids',  gender: 'female' },
+    { value: 'Bohemian Braids',    label: 'Bohemian Braids',  gender: 'female' },
+    { value: 'Flat Twist',         label: 'Flat Twist',       gender: 'female' },
+    { value: 'Crown Twist',        label: 'Crown Twist',      gender: 'female' },
+    { value: 'Twisted Bun',        label: 'Twisted Bun',      gender: 'female' },
+    { value: 'Twisted Half-Updo',  label: 'Twisted Half-Updo',gender: 'female' },
+    { value: 'Twist and Pin Updo', label: 'Twist and Pin Updo',gender: 'female'},
+    { value: 'Chignon',            label: 'Chignon',          gender: 'female' },
+    { value: 'Simple Chignon',     label: 'Simple Chignon',   gender: 'female' },
+    { value: 'Messy Chignon',      label: 'Messy Chignon',    gender: 'female' },
+    { value: 'French Twist',       label: 'French Twist',     gender: 'female' },
+    { value: 'French Twist Updo',  label: 'French Twist Updo',gender: 'female' },
+];
+
+function updateHaircutOptions() {
+    const gender  = document.getElementById('opt-gender').value;
+    const select  = document.getElementById('opt-haircut');
+    const current = select.value;
+
+    const filtered = HAIRCUTS.filter(h => gender === 'none' || h.gender === 'all' || h.gender === gender);
+    select.innerHTML = filtered
+        .map(h => `<option value="${h.value}"${h.value === current ? ' selected' : ''}>${h.label}</option>`)
+        .join('');
+
+    if (!select.value && filtered.length) select.selectedIndex = 0;
+}
+
+document.getElementById('opt-gender').addEventListener('change', updateHaircutOptions);
+updateHaircutOptions();
+
 // Auth guard — only stylists may access this page
 (async () => {
     const res = await fetch('/api/auth/me').then(r => r.json());
